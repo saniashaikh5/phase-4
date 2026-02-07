@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from src.services.db import create_db_and_tables
-from src.api import tasks # Import the tasks router
+from src.api import tasks, chat # Import the tasks and chat routers
 
 
 @asynccontextmanager
@@ -33,4 +33,5 @@ def read_root():
 # Later, we will include routers from the /api directory
 # from src.api import users
 app.include_router(tasks.router, prefix="/api")
+app.include_router(chat.router, prefix="/api")
 # app.include_router(users.router, prefix="/api")

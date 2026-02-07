@@ -12,8 +12,7 @@ def create_db_and_tables():
     This function should be called once on application startup.
     """
     # This is where you would import your models so that SQLModel knows about them.
-    # For example: from src.models.user import User
-    # from src.models.task import Task
+    from src.models import Task, User, Conversation, Message
     SQLModel.metadata.create_all(engine)
 
 

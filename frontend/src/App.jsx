@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom'; // Import routing components
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Auth from './components/Auth';
 import TaskList from './components/TaskList';
-import  "./index.css";
+import Chat from './components/Chat'; // Import the Chat component
+import "./index.css";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [messages, setMessages] = useState([]); // State to store chat messages
 
   useEffect(() => {
     const token = localStorage.getItem('accessToken');
@@ -21,6 +23,34 @@ function App() {
   const handleLogout = () => {
     localStorage.removeItem('accessToken');
     setIsLoggedIn(false);
+    setMessages([]); // Clear messages on logout
+  };
+
+  const handleSendMessage = async (messageText) => {
+    const newMessage = { sender: 'user', text: messageText };
+    setMessages((prevMessages) => [...prevMessages, newMessage]);
+
+    try {
+      const accessToken = localStorage.getItem('accessToken');
+      const response = await fetch('/api/chat/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({ message: messageText }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setMessages((prevMessages) => [...prevMessages, { sender: 'bot', text: data.response }]);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      setMessages((prevMessages) => [...prevMessages, { sender: 'bot', text: 'Error: Could not send message.' }]);
+    }
   };
 
   return (
@@ -35,7 +65,23 @@ function App() {
         />
         <Route
           path="/dashboard"
-          element={isLoggedIn ? <TaskList /> : <Navigate to="/login" />}
+          element={
+            isLoggedIn ? (
+              <>
+                <TaskList />
+                <div className="chat-history">
+                  {messages.map((msg, index) => (
+                    <div key={index} className={`message ${msg.sender}`}>
+                      <strong>{msg.sender === 'user' ? 'You' : 'Bot'}:</strong> {msg.text}
+                    </div>
+                  ))}
+                </div>
+                <Chat onSendMessage={handleSendMessage} />
+              </>
+            ) : (
+              <Navigate to="/login" />
+            )
+          }
         />
         <Route
           path="/"

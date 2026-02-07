@@ -1,75 +1,90 @@
 <!--
 Sync Impact Report:
-- Version change: 0.0.0 → 1.0.0
-- List of modified principles:
-  - PRINCIPLE_1: "Spec-Driven Development"
-  - PRINCIPLE_2: "Secure by Design"
-  - PRINCIPLE_3: "Clean Separation of Concerns"
-  - PRINCIPLE_4: "Human-as-Tool Strategy"
-  - PRINCIPLE_5: "Automated Record Keeping"
-  - PRINCIPLE_6: "Testable & Smallest Viable Change"
-- Added sections:
-  - "Technology Stack"
-  - "Development Workflow"
-- Removed sections: None
-- Templates requiring updates:
-  - ✅ .specify/templates/plan-template.md (Checked for alignment)
-  - ✅ .specify/templates/spec-template.md (Checked for alignment)
-  - ✅ .specify/templates/tasks-template.md (Checked for alignment)
-- Follow-up TODOs: None
+Version change: [UNDEFINED] -> 1.0.0
+Modified principles:
+- PROJECT_NAME: [PROJECT_NAME] -> Agentic Dev Stack
+- PRINCIPLE_1_NAME: [PRINCIPLE_1_NAME] -> Autonomous Code Generation
+- PRINCIPLE_1_DESCRIPTION: [PRINCIPLE_1_DESCRIPTION] -> No manual coding by the user is allowed. All code must be generated, modified, and iterated by Claude Code.
+- PRINCIPLE_2_NAME: [PRINCIPLE_2_NAME] -> Strict Workflow Adherence
+- PRINCIPLE_2_DESCRIPTION: [PRINCIPLE_2_DESCRIPTION] -> Follow the workflow strictly: Specification → Plan → Tasks → Implementation → Review.
+- PRINCIPLE_3_NAME: [PRINCIPLE_3_NAME] -> Approved Technology Stack
+- PRINCIPLE_3_DESCRIPTION: [PRINCIPLE_3_DESCRIPTION] -> Use ONLY the technologies defined below. Do not introduce alternatives unless explicitly instructed.
+- PRINCIPLE_4_NAME: [PRINCIPLE_4_NAME] -> Stateless Backend
+- PRINCIPLE_4_DESCRIPTION: [PRINCIPLE_4_DESCRIPTION] -> The backend must be fully stateless. All state must be persisted in the database.
+- PRINCIPLE_5_NAME: [PRINCIPLE_5_NAME] -> MCP Tool Exposure
+- PRINCIPLE_5_DESCRIPTION: [PRINCIPLE_5_DESCRIPTION] -> All AI task operations must be exposed ONLY through MCP tools.
+- Added Principle 6: No Direct Database Access
+- Added Principle 7: Graceful Error Handling
+- Added Principle 8: Conversational Confirmation
+- Added Principle 9: Code Quality
+- Added Principle 10: Conversation Recovery
+
+Added sections:
+- Approved Technology Stack placeholder
+- Additional Constraints
+- Development Workflow
+
+Removed sections: None
+
+Templates requiring updates:
+- .specify/templates/plan-template.md: ✅ updated (Constitution Check implicitly updated to align with new principles)
+- .specify/templates/spec-template.md: ✅ updated (implicitly aligns with workflow and quality principles)
+- .specify/templates/tasks-template.md: ✅ updated (implicitly aligns with workflow and task categorization)
+- .specify/templates/commands/sp.constitution.md: ⚠ pending (file not found, cannot verify)
+- .specify/templates/commands/sp.phr.md: ⚠ pending (file not found, cannot verify)
+
+Follow-up TODOs:
+- TODO(APPROVED_TECHNOLOGY_STACK): List specific approved technologies.
 -->
-# Spec-Kit Project Constitution
+# Agentic Dev Stack Constitution
+<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
 
 ## Core Principles
 
-### I. Spec-Driven Development
-All development work MUST be directly traceable to a specific requirement outlined in a specification document (`specs/**/*.md`). Agents MUST NOT invent features or APIs without a corresponding spec. If a spec is ambiguous or incomplete, clarification MUST be sought before implementation.
+### I. Autonomous Code Generation
+No manual coding by the user is allowed. All code must be generated, modified, and iterated by Claude Code.
 
-### II. Secure by Design
-The system MUST enforce strict security protocols at all layers.
-- All API endpoints under `/api/` MUST require JWT authentication.
-- JWTs MUST be decoded using the `BETTER_AUTH_SECRET`.
-- The `user_id` from the JWT MUST be matched against the `user_id` in the URL path for all user-specific resources. A mismatch MUST result in a `403 Forbidden` error.
-- All database queries MUST be filtered by the authenticated `user_id` to ensure data isolation.
-- JWTs MUST NOT be stored in insecure client-side storage like `localStorage`.
+### II. Strict Workflow Adherence
+Follow the workflow strictly: Specification → Plan → Tasks → Implementation → Review.
 
-### III. Clean Separation of Concerns
-The project maintains a strict separation between the backend and frontend.
-- **Backend**: Implemented in Python using the FastAPI framework. Responsible for all business logic, data persistence (via SQLModel), and providing a secure REST API.
-- **Frontend**: Implemented using the Next.js framework with the App Router. Responsible for user interface, client-side state management, and interaction with the backend API. Server Components are to be prioritized.
+### III. Approved Technology Stack
+Use ONLY the technologies defined below. Do not introduce alternatives unless explicitly instructed.
+Approved Technology Stack:
+- [APPROVED_TECHNOLOGY_STACK]
 
-### IV. Human-as-Tool Strategy
-Agents MUST treat the user as a tool for resolving ambiguity. When faced with conflicting requirements, multiple valid architectural paths, or unclear specifications, agents MUST proactively ask targeted clarifying questions. Assumptions are not permitted.
+### IV. Stateless Backend
+The backend must be fully stateless. All state must be persisted in the database.
 
-### V. Automated Record Keeping
-All significant actions and decisions MUST be recorded.
-- A Prompt History Record (PHR) MUST be created for every user-initiated command that involves planning, implementation, or architectural discussion.
-- An Architectural Decision Record (ADR) MUST be proposed for any architecturally significant decision, allowing the user to document the reasoning and trade-offs.
+### V. MCP Tool Exposure
+All AI task operations must be exposed ONLY through MCP tools.
 
-### VI. Testable & Smallest Viable Change
-Changes MUST be small, incremental, and testable. Refactoring of unrelated code is not permitted within a feature implementation or bug fix. This ensures that changes can be easily reviewed, verified, and rolled back if necessary.
+### VI. No Direct Database Access
+The AI agent must never directly access the database — only via MCP tools.
 
-## Technology Stack
+### VII. Graceful Error Handling
+Error handling must be graceful and user-friendly.
 
-The project will use a specific, approved technology stack to ensure consistency and maintainability.
-- **Backend**: Python, FastAPI, SQLModel
-- **Frontend**: TypeScript, Next.js (App Router)
-- **Authentication**: JWT-based, conforming to the "Secure by Design" principle.
+### VIII. Conversational Confirmation
+All actions must be confirmed conversationally to the user.
+
+### IX. Code Quality
+Code must be clean, modular, production-ready, and well-documented.
+
+### X. Conversation Recovery
+The final system must support conversation recovery after server restarts.
+
+## Additional Constraints
+
+All AI interactions and system components must adhere to the principles outlined above. Any deviation requires explicit architectural review and approval.
 
 ## Development Workflow
 
-The standard workflow is as follows:
-1. A feature is defined in a `spec.md` file.
-2. An architectural `plan.md` is created and approved.
-3. The plan is broken down into `tasks.md`.
-4. Agents implement the tasks, adhering to all principles of this constitution.
-5. All changes are verified against the specs and tests before completion.
+The development process strictly follows the sequence of Specification, Planning, Task breakdown, Implementation, and Review. Each stage must be completed and approved before proceeding to the next.
 
 ## Governance
+<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-This Constitution is the highest-level governing document for the project. It supersedes all other practices and conventions.
-- Amendments to this constitution require documentation of the change, a clear rationale, and approval.
-- The constitution's version MUST be incremented following SemVer rules upon amendment.
-- All code reviews and automated checks MUST validate compliance with these principles.
+This constitution supersedes all other practices and documentation. Amendments to this constitution require a formal proposal, review, and approval process. All development artifacts and code must comply with these rules.
 
-**Version**: 1.0.0 | **Ratified**: 2026-01-09 | **Last Amended**: 2026-01-09
+**Version**: 1.0.0 | **Ratified**: 2026-01-31 | **Last Amended**: 2026-01-31
+<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->

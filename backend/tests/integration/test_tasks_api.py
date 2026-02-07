@@ -2,11 +2,10 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 
-from backend.src.main import app
-from backend.src.services.db import get_session
-from backend.src.models.user import User
-from backend.src.models.task import Task
-from backend.src.services.auth import get_password_hash, create_access_token
+from src.main import app
+from src.services.db import get_session
+from src.models import User, Task
+from src.services.auth import get_password_hash, create_access_token
 from datetime import timedelta
 
 

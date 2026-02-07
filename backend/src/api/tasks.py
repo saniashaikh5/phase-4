@@ -3,10 +3,9 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 
-from backend.src.models.task import Task
-from backend.src.models.user import User
-from backend.src.services.auth import get_current_user
-from backend.src.services.db import get_session
+from src.models import Task, User
+from src.services.auth import get_current_user
+from src.services.db import get_session
 
 
 router = APIRouter(

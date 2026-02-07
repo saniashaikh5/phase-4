@@ -13,3 +13,10 @@ dist/
 Thumbs.db
 *.tmp
 *.swp
+.idea/
+
+# Node.js
+node_modules/
+build/
+coverage/
+*.log
